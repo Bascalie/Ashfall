@@ -20,5 +20,5 @@ commit:
 		exit 1; \
 	fi; \
 	git commit -m "$$msg"; \
-	git push https://github.com/Bascalie/Ashfall.git master
+	git push origin main
 
