@@ -76,7 +76,7 @@ void AfDevice::createInstance() {
 
   VkApplicationInfo appInfo = {};
   appInfo.sType = VK_STRUCTURE_TYPE_APPLICATION_INFO;
-  appInfo.pApplicationName = "LittleVulkanEngine App";
+  appInfo.pApplicationName = "Ashfall App";
   appInfo.applicationVersion = VK_MAKE_VERSION(1, 0, 0);
   appInfo.pEngineName = "No Engine";
   appInfo.engineVersion = VK_MAKE_VERSION(1, 0, 0);
@@ -129,20 +129,20 @@ int AfDevice::rateDeviceSuitability(VkPhysicalDevice device) {
     int score = static_cast<int>(deviceLocalMemory / (1024ULL * 1024ULL * 1024ULL));
 
     switch (properties.deviceType) {
-    case VK_PHYSICAL_DEVICE_TYPE_DISCRETE_GPU:
-        score += 10000;
-        break;
-    case VK_PHYSICAL_DEVICE_TYPE_INTEGRATED_GPU:
-        score += 1000;
-        break;
-    case VK_PHYSICAL_DEVICE_TYPE_VIRTUAL_GPU:
-        score += 100;
-        break;
-    case VK_PHYSICAL_DEVICE_TYPE_CPU:
-        score += 0;
-        break;
-    default:
-        break;
+      case VK_PHYSICAL_DEVICE_TYPE_DISCRETE_GPU:
+          score += 10000;
+          break;
+      case VK_PHYSICAL_DEVICE_TYPE_INTEGRATED_GPU:
+          score += 1000;
+          break;
+      case VK_PHYSICAL_DEVICE_TYPE_VIRTUAL_GPU:
+          score += 100;
+          break;
+      case VK_PHYSICAL_DEVICE_TYPE_CPU:
+          score += 0;
+          break;
+      default:
+          break;
     }
 
     return score;
@@ -216,14 +216,11 @@ void AfDevice::createLogicalDevice() {
   createInfo.enabledExtensionCount = static_cast<uint32_t>(deviceExtensions.size());
   createInfo.ppEnabledExtensionNames = deviceExtensions.data();
 
-  // might not really be necessary anymore because device specific validation layers
-  // have been deprecated
-  if (enableValidationLayers) {
-    createInfo.enabledLayerCount = static_cast<uint32_t>(validationLayers.size());
-    createInfo.ppEnabledLayerNames = validationLayers.data();
-  } else {
-    createInfo.enabledLayerCount = 0;
-  }
+  // Instance validation layers are enabled on VkInstance and are implicit for
+  // the logical device. Device-level layer enablement is deprecated and
+  // forbidden by current Vulkan validation.
+  createInfo.enabledLayerCount = 0;
+  createInfo.ppEnabledLayerNames = nullptr;
 
   if (vkCreateDevice(physicalDevice, &createInfo, nullptr, &device_) != VK_SUCCESS) {
     throw std::runtime_error("failed to create logical device!");

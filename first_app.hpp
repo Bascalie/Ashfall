@@ -16,9 +16,18 @@ class FirstApp {
  private:
   AfWindow afWindow{WIDTH, HEIGHT, "Hello Vulkan!"};
   AfDevice afDevice{afWindow};
-  AfPipeline afPipeline{afDevice, 
+  
+  PipelineConfigInfo& pipelineConfig = []() -> PipelineConfigInfo& {
+    static PipelineConfigInfo config{};
+    AfPipeline::defaultPipelineConfigInfo(config, WIDTH, HEIGHT);
+    return config;
+  }();
+
+  AfPipeline afPipeline{
+    afDevice, 
     "shaders/simple_shader.vert.spv", 
     "shaders/simple_shader.frag.spv", 
-    AfPipeline::defaultPipelineConfigInfo(WIDTH, HEIGHT)};
-};
+    pipelineConfig
+  };
+  };
 }  // namespace af

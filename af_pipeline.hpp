@@ -9,6 +9,9 @@
 namespace af{
 
     struct PipelineConfigInfo {
+        PipelineConfigInfo(PipelineConfigInfo&&) = delete;
+        PipelineConfigInfo& operator=(PipelineConfigInfo&&) = delete;
+
         VkViewport viewport;
         VkRect2D scissor;
         VkPipelineViewportStateCreateInfo viewportInfo;
@@ -21,6 +24,7 @@ namespace af{
         VkPipelineLayout pipelineLayout = nullptr;
         VkRenderPass renderPass = nullptr;
         uint32_t subpass = 0;
+
     };
 
     class AfPipeline{
@@ -35,7 +39,7 @@ namespace af{
             AfPipeline(const AfPipeline&) = delete;
             void operator=(const AfPipeline&) = delete;
             
-            static PipelineConfigInfo defaultPipelineConfigInfo(uint32_t width, uint32_t height);
+            static void defaultPipelineConfigInfo(PipelineConfigInfo& configInfo, uint32_t width, uint32_t height);
 
         private:
             static std::vector<char> readFile(const std::string& filePath);
